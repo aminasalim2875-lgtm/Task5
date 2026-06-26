@@ -1,0 +1,209 @@
+.checkout-page-wrapper {
+  background: var(--color-bg-dark);
+  min-height: 100vh;
+  padding-top: 100px !important;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  border: 1px solid rgba(201, 160, 80, 0.3);
+  border-radius: var(--radius-xl);
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* Success modal screen */
+.order-success-screen {
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-gold-glow);
+
+  .success-icon-wrapper {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(46, 204, 113, 0.1);
+    border: 1px solid var(--color-success);
+    color: var(--color-gold);
+  }
+
+  .max-w-500 {
+    max-width: 500px;
+  }
+}
+
+.order-details-box {
+  background: rgba(18, 18, 26, 0.5);
+  border: 1px solid var(--glass-border);
+}
+
+.heading-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Form details cards */
+.checkout-card {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+
+  .card-title-serif {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--gradient-gold);
+      color: var(--color-bg-dark);
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+/* Payment tabs selection */
+.payment-tabs {
+  border-bottom: 1px solid rgba(201, 160, 80, 0.15);
+  padding-bottom: 10px;
+}
+
+.payment-tab-btn {
+  background: rgba(18, 18, 26, 0.5);
+  border: 1px solid rgba(201, 160, 80, 0.15);
+  color: var(--color-text-secondary);
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  &:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+
+  &.active {
+    background: var(--gradient-gold);
+    color: var(--color-bg-dark);
+    border-color: var(--color-gold-light);
+  }
+}
+
+.cod-banner {
+  background: rgba(201, 160, 80, 0.05);
+  border: 1px solid rgba(201, 160, 80, 0.15);
+  border-radius: var(--radius-sm);
+}
+
+.is-invalid {
+  border-color: var(--color-danger) !important;
+}
+
+/* Right Summary column details */
+.checkout-summary-box {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+
+  .border-bottom-gold {
+    border-bottom: 1px solid rgba(201, 160, 80, 0.15);
+  }
+}
+
+.checkout-items-list {
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+}
+
+.checkout-item-row-summary {
+  background: rgba(18, 18, 26, 0.3);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(201, 160, 80, 0.08);
+
+  .thumb-summary {
+    width: 50px;
+    height: 50px;
+    background: rgba(20, 20, 30, 0.5);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    img {
+      max-height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .details-summary {
+    .item-title {
+      font-size: 0.95rem;
+      color: var(--color-text-primary);
+      margin-bottom: 1px;
+    }
+
+    .qty-tag {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+  }
+
+  .pricing-summary {
+    span {
+      font-size: 0.95rem;
+      color: var(--color-gold);
+    }
+  }
+}
+
+/* Empty state styling */
+.empty-checkout-state {
+  border: 1px dashed var(--color-gold);
+  border-radius: var(--radius-md);
+
+  .empty-icon-wrapper {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(201, 160, 80, 0.08);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .checkout-card {
+    padding: 20px !important;
+  }
+}

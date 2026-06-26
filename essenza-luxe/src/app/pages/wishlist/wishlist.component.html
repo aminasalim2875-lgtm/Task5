@@ -1,0 +1,76 @@
+<div class="wishlist-page-wrapper py-5">
+  <div class="container py-4">
+    
+    <span class="hero-badge text-center d-block mx-auto mb-2">✦ Exclusive Selection ✦</span>
+    <h1 class="section-title mb-1">Your Fragrance Wishlist</h1>
+    <p class="section-subtitle mb-5">Reserved luxury perfumes saved for future indulgence</p>
+    <hr class="gold-divider">
+
+    <!-- Loaded Empty State -->
+    <div class="empty-wishlist-state glass-card p-5 text-center my-4 animate-fade-in" *ngIf="wishlistItems.length === 0">
+      <div class="empty-icon-wrapper mb-4">
+        <i class="far fa-heart text-gold fa-3x"></i>
+      </div>
+      <h3 class="heading-gold">Your Wishlist is Empty</h3>
+      <p class="text-secondary max-w-500 mx-auto">
+        Browse our collections of precious scents and tap the heart icon to curate your personal fragrance wishlist.
+      </p>
+      <a routerLink="/shop" class="btn-luxury mt-3">
+        <i class="fas fa-shopping-bag"></i> Discover Perfumes
+      </a>
+    </div>
+
+    <!-- Active List -->
+    <div *ngIf="wishlistItems.length > 0" class="animate-fade-in">
+      
+      <!-- Clear Wishlist btn -->
+      <div class="d-flex justify-content-end mb-4">
+        <button (click)="clearAll()" class="btn-clear-wishlist">
+          <i class="fas fa-trash-alt"></i> Clear Entire Wishlist
+        </button>
+      </div>
+
+      <!-- Grid of Items -->
+      <div class="row g-4">
+        <div class="col-lg-6 col-12" *ngFor="let item of wishlistItems">
+          <div class="wishlist-item-card glass-card p-3 d-flex align-items-center">
+            
+            <!-- Thumbnail -->
+            <div class="wishlist-thumb">
+              <img [src]="item.thumbnail" [alt]="item.title" class="img-fluid" />
+            </div>
+
+            <!-- Details -->
+            <div class="wishlist-details flex-grow-1 ms-3">
+              <span class="category-tag">{{ item.category }}</span>
+              <h3 class="item-title font-serif">
+                <a [routerLink]="['/product', item.id]">{{ item.title }}</a>
+              </h3>
+              <p class="item-brand small mb-2">by {{ item.brand }}</p>
+              
+              <div class="d-flex align-items-center gap-2">
+                <span class="price-current">${{ getDiscountedPrice(item) | number:'1.2-2' }}</span>
+                <span class="price-original text-muted small" *ngIf="item.discountPercentage > 10">
+                  ${{ item.price | number:'1.2-2' }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="wishlist-actions d-flex flex-column gap-2">
+              <button (click)="moveToCart(item)" class="btn-luxury btn-sm py-2 px-3 text-nowrap">
+                <i class="fas fa-shopping-bag"></i> Move to Bag
+              </button>
+              <button (click)="removeFromWishlist(item.id)" class="btn-remove-item">
+                <i class="fas fa-times"></i> Remove
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

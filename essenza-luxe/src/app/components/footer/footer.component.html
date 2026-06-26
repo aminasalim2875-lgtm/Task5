@@ -1,0 +1,91 @@
+<footer class="luxury-footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Brand Column -->
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">
+            <div class="brand-logo">
+              <i class="fas fa-gem"></i>
+              <h3>Essenza Luxe</h3>
+            </div>
+            <p class="brand-desc">Discover the art of luxury fragrance. We curate the world's finest perfumes, bringing you an unparalleled olfactory experience.</p>
+            <div class="social-icons">
+              <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-6">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a routerLink="/">Home</a></li>
+            <li><a routerLink="/shop">Shop</a></li>
+            <li><a routerLink="/about">About Us</a></li>
+            <li><a routerLink="/contact">Contact</a></li>
+            <li><a routerLink="/wishlist">Wishlist</a></li>
+            <li><a routerLink="/cart">Cart</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-title">Contact Us</h4>
+          <div class="contact-info">
+            <div class="info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>42 Rue de la Paix, Paris, France</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-phone-alt"></i>
+              <span>+33 1 42 68 53 00</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-envelope"></i>
+              <span>contact&#64;essenzaluxe.com</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-clock"></i>
+              <span>Mon - Sat: 10AM - 9PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-title">Newsletter</h4>
+          <p class="newsletter-text">Subscribe for exclusive offers and new fragrance releases.</p>
+          <div class="newsletter-form">
+            <input
+              type="email"
+              [(ngModel)]="email"
+              placeholder="Your email address"
+              class="newsletter-input"
+            >
+            <button class="newsletter-btn" (click)="subscribeNewsletter()">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-inner">
+        <p>&copy; {{ currentYear }} Essenza Luxe. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Shipping Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

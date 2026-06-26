@@ -1,0 +1,351 @@
+<div class="checkout-page-wrapper py-5">
+  <div class="container py-4">
+    
+    <!-- Order Success State -->
+    <div class="order-success-screen glass-card p-5 text-center my-4 animate-fade-in" *ngIf="orderPlaced">
+      <div class="success-icon-wrapper mb-4">
+        <i class="fas fa-check text-gold fa-3x"></i>
+      </div>
+      <span class="hero-badge mb-2">✦ Order Placed Successfully ✦</span>
+      <h2 class="heading-gold font-serif">Thank You For Your Indulgence</h2>
+      <p class="text-secondary max-w-500 mx-auto mb-4">
+        Your order has been logged into our royal archive. An electronic signature invoice and delivery itinerary details have been dispatched to your email.
+      </p>
+
+      <div class="order-details-box glass-card p-4 max-w-500 mx-auto mb-4">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="label text-muted">Order Number</span>
+          <span class="value text-gold font-bold">{{ orderNumber }}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span class="label text-muted">Estimated Delivery</span>
+          <span class="value text-light">3 - 5 Royal Business Days</span>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span class="label text-muted">Shipping Service</span>
+          <span class="value text-light">Priority Insured Courier</span>
+        </div>
+      </div>
+
+      <a routerLink="/" class="btn-luxury mt-3">
+        <i class="fas fa-home"></i> Return To Home
+      </a>
+    </div>
+
+    <!-- Active Checkout Flow -->
+    <div *ngIf="!orderPlaced" class="animate-fade-in">
+      
+      <span class="hero-badge text-center d-block mx-auto mb-2">✦ Prestige Gateway ✦</span>
+      <h1 class="section-title mb-1">Secure Checkout</h1>
+      <p class="section-subtitle mb-5">Provide your billing itinerary and signature credentials to place order</p>
+      <hr class="gold-divider">
+
+      <!-- Empty Cart Checkout Redirect -->
+      <div class="empty-checkout-state glass-card p-5 text-center my-4" *ngIf="cartItems.length === 0">
+        <div class="empty-icon-wrapper mb-4">
+          <i class="fas fa-exclamation-triangle text-gold fa-2x"></i>
+        </div>
+        <h3 class="heading-gold">No Fragrances Selected</h3>
+        <p class="text-secondary max-w-500 mx-auto">
+          Your shopping bag is currently empty. You must add items before checking out.
+        </p>
+        <a routerLink="/shop" class="btn-luxury mt-3">
+          <i class="fas fa-shopping-bag"></i> Discover Perfumes
+        </a>
+      </div>
+
+      <div class="row g-5" *ngIf="cartItems.length > 0">
+        
+        <!-- Left Column: Forms -->
+        <div class="col-lg-7">
+          <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" novalidate>
+            
+            <!-- Step 1: Billing Info -->
+            <div class="checkout-card glass-card p-4 mb-4">
+              <h3 class="card-title-serif mb-4"><span class="step-badge">1</span> Delivery Itinerary</h3>
+              
+              <div class="row g-3">
+                <!-- Name -->
+                <div class="col-md-6">
+                  <label class="luxury-label">Full Name</label>
+                  <input 
+                    type="text" 
+                    formControlName="name" 
+                    class="luxury-input" 
+                    placeholder="e.g. Richard Branson"
+                    [class.is-invalid]="submitted && f['name'].errors"
+                  />
+                  <div *ngIf="submitted && f['name'].errors" class="form-error">
+                    <span *ngIf="f['name'].errors['required']">Your name is required.</span>
+                    <span *ngIf="f['name'].errors['minlength']">Must be at least 3 letters.</span>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6">
+                  <label class="luxury-label">Email Address</label>
+                  <input 
+                    type="email" 
+                    formControlName="email" 
+                    class="luxury-input" 
+                    placeholder="e.g. richard&#64;virgin.com"
+                    [class.is-invalid]="submitted && f['email'].errors"
+                  />
+                  <div *ngIf="submitted && f['email'].errors" class="form-error">
+                    <span *ngIf="f['email'].errors['required']">Email address is required.</span>
+                    <span *ngIf="f['email'].errors['email']">Must be a valid email.</span>
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="col-md-12">
+                  <label class="luxury-label">VIP Hotline / Phone Number</label>
+                  <input 
+                    type="text" 
+                    formControlName="phone" 
+                    class="luxury-input" 
+                    placeholder="e.g. +44 20 7946 0958"
+                    [class.is-invalid]="submitted && f['phone'].errors"
+                  />
+                  <div *ngIf="submitted && f['phone'].errors" class="form-error">
+                    <span *ngIf="f['phone'].errors['required']">Contact number is required.</span>
+                    <span *ngIf="f['phone'].errors['pattern']">Must be a valid phone format.</span>
+                  </div>
+                </div>
+
+                <!-- Address -->
+                <div class="col-md-12">
+                  <label class="luxury-label">Street Address & Landmark</label>
+                  <input 
+                    type="text" 
+                    formControlName="address" 
+                    class="luxury-input" 
+                    placeholder="e.g. 10 Downing Street, Westminster"
+                    [class.is-invalid]="submitted && f['address'].errors"
+                  />
+                  <div *ngIf="submitted && f['address'].errors" class="form-error">
+                    <span *ngIf="f['address'].errors['required']">Street address is required.</span>
+                    <span *ngIf="f['address'].errors['minlength']">Address must be descriptive.</span>
+                  </div>
+                </div>
+
+                <!-- City -->
+                <div class="col-md-4">
+                  <label class="luxury-label">City</label>
+                  <input 
+                    type="text" 
+                    formControlName="city" 
+                    class="luxury-input" 
+                    placeholder="London"
+                    [class.is-invalid]="submitted && f['city'].errors"
+                  />
+                  <div *ngIf="submitted && f['city'].errors" class="form-error">
+                    <span>City is required.</span>
+                  </div>
+                </div>
+
+                <!-- State -->
+                <div class="col-md-4">
+                  <label class="luxury-label">State / Region</label>
+                  <input 
+                    type="text" 
+                    formControlName="state" 
+                    class="luxury-input" 
+                    placeholder="Greater London"
+                    [class.is-invalid]="submitted && f['state'].errors"
+                  />
+                  <div *ngIf="submitted && f['state'].errors" class="form-error">
+                    <span>State is required.</span>
+                  </div>
+                </div>
+
+                <!-- Pincode -->
+                <div class="col-md-4">
+                  <label class="luxury-label">Pincode / Zip</label>
+                  <input 
+                    type="text" 
+                    formControlName="pincode" 
+                    class="luxury-input" 
+                    placeholder="SW1A 2AA"
+                    [class.is-invalid]="submitted && f['pincode'].errors"
+                  />
+                  <div *ngIf="submitted && f['pincode'].errors" class="form-error">
+                    <span *ngIf="f['pincode'].errors['required']">Pincode is required.</span>
+                    <span *ngIf="f['pincode'].errors['pattern']">Must be a valid code.</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Step 2: Payment options Selection -->
+            <div class="checkout-card glass-card p-4">
+              <h3 class="card-title-serif mb-4"><span class="step-badge">2</span> Luxury Settlement</h3>
+              
+              <!-- Tabs Selection -->
+              <div class="payment-tabs d-flex gap-2 mb-4">
+                <button 
+                  type="button" 
+                  (click)="selectPaymentMethod('credit-card')"
+                  [class.active]="selectedPayment === 'credit-card'"
+                  class="payment-tab-btn flex-grow-1"
+                >
+                  <i class="fas fa-credit-card"></i> Credit Card
+                </button>
+
+                <button 
+                  type="button" 
+                  (click)="selectPaymentMethod('upi')"
+                  [class.active]="selectedPayment === 'upi'"
+                  class="payment-tab-btn flex-grow-1"
+                >
+                  <i class="fas fa-mobile-alt"></i> UPI / NetBank
+                </button>
+
+                <button 
+                  type="button" 
+                  (click)="selectPaymentMethod('cod')"
+                  [class.active]="selectedPayment === 'cod'"
+                  class="payment-tab-btn flex-grow-1"
+                >
+                  <i class="fas fa-hand-holding-usd"></i> Hand Delivery (COD)
+                </button>
+              </div>
+
+              <!-- Credit card Form parameters -->
+              <div *ngIf="selectedPayment === 'credit-card'" class="row g-3 animate-fade-in">
+                <div class="col-md-12">
+                  <label class="luxury-label">Credit Card Number</label>
+                  <input 
+                    type="text" 
+                    formControlName="cardNumber" 
+                    class="luxury-input" 
+                    placeholder="16 Digit Number without spaces"
+                    [class.is-invalid]="submitted && f['cardNumber'].errors"
+                  />
+                  <div *ngIf="submitted && f['cardNumber'].errors" class="form-error">
+                    <span *ngIf="f['cardNumber'].errors['required']">Card number is required.</span>
+                    <span *ngIf="f['cardNumber'].errors['pattern']">Must be 16 numeric digits.</span>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="luxury-label">Expiration Date</label>
+                  <input 
+                    type="text" 
+                    formControlName="cardExpiry" 
+                    class="luxury-input" 
+                    placeholder="MM/YY"
+                    [class.is-invalid]="submitted && f['cardExpiry'].errors"
+                  />
+                  <div *ngIf="submitted && f['cardExpiry'].errors" class="form-error">
+                    <span *ngIf="f['cardExpiry'].errors['required']">Expiration date is required.</span>
+                    <span *ngIf="f['cardExpiry'].errors['pattern']">Must follow MM/YY format.</span>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="luxury-label">CVV Code</label>
+                  <input 
+                    type="password" 
+                    formControlName="cardCvv" 
+                    class="luxury-input" 
+                    placeholder="CVV"
+                    [class.is-invalid]="submitted && f['cardCvv'].errors"
+                  />
+                  <div *ngIf="submitted && f['cardCvv'].errors" class="form-error">
+                    <span *ngIf="f['cardCvv'].errors['required']">CVV security code is required.</span>
+                    <span *ngIf="f['cardCvv'].errors['pattern']">Must be 3 or 4 digits.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- UPI Form Parameters -->
+              <div *ngIf="selectedPayment === 'upi'" class="row g-3 animate-fade-in">
+                <div class="col-md-12">
+                  <label class="luxury-label">UPI Address ID</label>
+                  <input 
+                    type="text" 
+                    formControlName="upiId" 
+                    class="luxury-input" 
+                    placeholder="e.g. custom&#64;okaxis"
+                    [class.is-invalid]="submitted && f['upiId'].errors"
+                  />
+                  <div *ngIf="submitted && f['upiId'].errors" class="form-error">
+                    <span>UPI ID is required to route payment.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cash On Delivery Description -->
+              <div *ngIf="selectedPayment === 'cod'" class="cod-banner p-3 mt-2 animate-fade-in">
+                <p class="small text-secondary mb-0">
+                  <i class="fas fa-hand-holding-usd text-gold me-2"></i> 
+                  Cash On Delivery selected. Order confirmation is subject to telephonic verification from our concierge team. Order must be settled via Cash/Card upon hand delivery.
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Submit Button Trigger -->
+            <button type="submit" class="btn-luxury w-100 py-3 mt-4">
+              <i class="fas fa-lock"></i> Authorize & Place Luxury Order
+            </button>
+
+          </form>
+        </div>
+
+        <!-- Right Column: Order summary details list -->
+        <div class="col-lg-5">
+          <div class="checkout-summary-box glass-card p-4">
+            <h3 class="card-title-serif mb-4 pb-2 border-bottom-gold"><i class="fas fa-box-open"></i> Order Capsule</h3>
+            
+            <!-- Items scroll list -->
+            <div class="checkout-items-list mb-4">
+              <div class="checkout-item-row-summary d-flex align-items-center mb-3" *ngFor="let item of cartItems">
+                <div class="thumb-summary">
+                  <img [src]="item.product.thumbnail" [alt]="item.product.title" class="img-fluid" />
+                </div>
+                <div class="details-summary ms-3 flex-grow-1">
+                  <h4 class="item-title font-serif">{{ item.product.title }}</h4>
+                  <span class="qty-tag">Quantity: {{ item.quantity }}</span>
+                </div>
+                <div class="pricing-summary ms-auto">
+                  <span class="value font-serif">${{ (getDiscountedPrice(item) * item.quantity) | number:'1.2-2' }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calculations -->
+            <div class="summary-details mt-3">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="label text-muted">Scent Subtotal</span>
+                <span class="value text-light font-serif">${{ subtotal | number:'1.2-2' }}</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span class="label text-muted">Priority Shipping</span>
+                <span class="value text-light font-serif" *ngIf="shipping > 0">${{ shipping | number:'1.2-2' }}</span>
+                <span class="value text-success font-semibold" *ngIf="shipping === 0">Complimentary</span>
+              </div>
+              <div class="d-flex justify-content-between mb-3">
+                <span class="label text-muted">Luxury Duties / Tax</span>
+                <span class="value text-light font-serif">${{ tax | number:'1.2-2' }}</span>
+              </div>
+
+              <hr class="gold-divider my-3 w-100">
+
+              <div class="d-flex justify-content-between align-items-center total-row-box">
+                <span class="label font-bold text-light">Grand Total</span>
+                <span class="value text-gold font-serif font-bold fs-4">${{ total | number:'1.2-2' }}</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

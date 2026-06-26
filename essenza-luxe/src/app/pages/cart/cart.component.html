@@ -1,0 +1,139 @@
+<div class="cart-page-wrapper py-5">
+  <div class="container py-4">
+    
+    <span class="hero-badge text-center d-block mx-auto mb-2">✦ Cart Bag ✦</span>
+    <h1 class="section-title mb-1">Your Shopping Bag</h1>
+    <p class="section-subtitle mb-5">Curated selections of exquisite fragrances ready for delivery</p>
+    <hr class="gold-divider">
+
+    <!-- Empty State -->
+    <div class="empty-cart-state glass-card p-5 text-center my-4 animate-fade-in" *ngIf="cartItems.length === 0">
+      <div class="empty-icon-wrapper mb-4">
+        <i class="fas fa-shopping-bag text-gold fa-3x"></i>
+      </div>
+      <h3 class="heading-gold">Your Shopping Bag is Empty</h3>
+      <p class="text-secondary max-w-500 mx-auto">
+        Curate your signature fragrance identity. Visit our shop catalog to add premium perfumes to your cart.
+      </p>
+      <a routerLink="/shop" class="btn-luxury mt-3">
+        <i class="fas fa-search"></i> Continue Exploring
+      </a>
+    </div>
+
+    <!-- Active Cart Table and Summary -->
+    <div *ngIf="cartItems.length > 0" class="row g-5 animate-fade-in">
+      
+      <!-- Cart Items Table List -->
+      <div class="col-lg-8">
+        
+        <!-- Clear Bag Trigger -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="sub-heading-serif">Selected Fragrances</h3>
+          <button (click)="clearCart()" class="btn-clear-cart">
+            <i class="fas fa-trash-alt"></i> Clear Bag
+          </button>
+        </div>
+
+        <div class="cart-items-list d-flex flex-column gap-3">
+          
+          <div class="cart-item-row glass-card p-3 d-flex align-items-center flex-wrap" *ngFor="let item of cartItems">
+            
+            <!-- Product Image -->
+            <div class="item-img-box">
+              <img [src]="item.product.thumbnail" [alt]="item.product.title" class="img-fluid" />
+            </div>
+
+            <!-- Details -->
+            <div class="item-details flex-grow-1 ms-3">
+              <span class="category-label">{{ item.product.category }}</span>
+              <h4 class="item-title font-serif">
+                <a [routerLink]="['/product', item.product.id]">{{ item.product.title }}</a>
+              </h4>
+              <p class="item-brand small mb-0">by {{ item.product.brand }}</p>
+            </div>
+
+            <!-- Pricing -->
+            <div class="item-pricing ms-auto text-md-end px-3">
+              <span class="price-current">${{ getDiscountedPrice(item) | number:'1.2-2' }}</span>
+              <p class="price-original-row text-muted small mb-0" *ngIf="item.product.discountPercentage > 10">
+                ${{ item.product.price | number:'1.2-2' }}
+              </p>
+            </div>
+
+            <!-- Qty controller -->
+            <div class="quantity-controller my-2">
+              <button (click)="decreaseQty(item)" class="qty-btn" [disabled]="item.quantity <= 1">
+                <i class="fas fa-minus"></i>
+              </button>
+              <span class="qty-number">{{ item.quantity }}</span>
+              <button (click)="increaseQty(item)" class="qty-btn" [disabled]="item.quantity >= item.product.stock">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+
+            <!-- Actions -->
+            <button (click)="removeItem(item.product.id)" class="btn-remove-row ms-3" title="Delete perfume">
+              <i class="fas fa-times"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Pricing Summary Column -->
+      <div class="col-lg-4">
+        <div class="cart-summary-card glass-card p-4">
+          <h3 class="summary-card-title mb-4 font-serif">Order Summary</h3>
+          
+          <div class="summary-row mb-3">
+            <span class="label">Subtotal</span>
+            <span class="value font-serif">${{ subtotal | number:'1.2-2' }}</span>
+          </div>
+
+          <div class="summary-row mb-3">
+            <span class="label">Shipping Duties</span>
+            <span class="value font-serif" *ngIf="shipping > 0">${{ shipping | number:'1.2-2' }}</span>
+            <span class="value text-success font-semibold" *ngIf="shipping === 0">Complimentary</span>
+          </div>
+
+          <div class="summary-row mb-3">
+            <span class="label">Estimated Luxury Taxes</span>
+            <span class="value font-serif">${{ tax | number:'1.2-2' }}</span>
+          </div>
+
+          <hr class="gold-divider my-3 w-100">
+
+          <div class="summary-row mb-4 total-row">
+            <span class="label font-semibold">Grand Total</span>
+            <span class="value text-gold font-bold font-serif">${{ total | number:'1.2-2' }}</span>
+          </div>
+
+          <!-- Shipping promotion banner -->
+          <div class="complimentary-banner mb-4 p-2 text-center" *ngIf="subtotal < 200">
+            <p class="small text-secondary mb-0">
+              Spend <strong class="text-gold">${{ (200 - subtotal) | number:'1.2-2' }}</strong> more to unlock <strong class="text-gold">Complimentary Shipping</strong>
+            </p>
+          </div>
+          <div class="complimentary-banner success mb-4 p-2 text-center" *ngIf="subtotal >= 200">
+            <p class="small text-success mb-0">
+              <i class="fas fa-sparkles text-gold"></i> Premium Complimentary Shipping unlocked!
+            </p>
+          </div>
+
+          <a routerLink="/checkout" class="btn-luxury w-100 py-3 text-center">
+            <i class="fas fa-lock"></i> Proceed to Checkout
+          </a>
+
+          <p class="secure-checkout-text text-center text-muted small mt-3 mb-0">
+            <i class="fas fa-shield-alt text-gold"></i> SSL Encrypted & Certified Secure checkout
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

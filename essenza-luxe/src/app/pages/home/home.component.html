@@ -1,0 +1,169 @@
+<!-- ========== HERO SECTION ========== -->
+<section class="hero-section">
+  <div class="hero-particles">
+    <div class="particle" *ngFor="let i of [1,2,3,4,5,6,7,8,9,10,11,12]" [style.--delay]="i * 0.5 + 's'"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <span class="hero-badge animate-fade-in-up">✦ Luxury Fragrance Boutique ✦</span>
+    <h1 class="hero-title animate-fade-in-up delay-1">Essenza Luxe</h1>
+    <p class="hero-subtitle animate-fade-in-up delay-2">Discover the Art of Luxury Fragrance</p>
+    <p class="hero-desc animate-fade-in-up delay-3">Unveil a world of exquisite scents, handcrafted by master perfumers from the finest ingredients across the globe.</p>
+    <div class="hero-actions animate-fade-in-up delay-4">
+      <a routerLink="/shop" class="btn-luxury"><i class="fas fa-shopping-bag"></i> Shop Now</a>
+      <a href="#collections" class="btn-luxury-outline"><i class="fas fa-compass"></i> Explore Collection</a>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ========== CAROUSEL ========== -->
+<section class="carousel-section section-padding">
+  <div class="container">
+    <h2 class="section-title">Our Curated Collections</h2>
+    <p class="section-subtitle">Explore our handpicked fragrance families</p>
+    <hr class="gold-divider">
+
+    <div id="luxuryCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-indicators">
+        <button *ngFor="let slide of carouselSlides; let i = index"
+                type="button"
+                [attr.data-bs-target]="'#luxuryCarousel'"
+                [attr.data-bs-slide-to]="i"
+                [class.active]="i === 0"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item" *ngFor="let slide of carouselSlides; let i = index" [class.active]="i === 0">
+          <div class="carousel-slide" [style.background-image]="'url(' + slide.image + ')'">
+            <div class="carousel-overlay">
+              <div class="carousel-caption-custom">
+                <span class="carousel-badge">Essenza Luxe</span>
+                <h3>{{ slide.title }}</h3>
+                <p>{{ slide.subtitle }}</p>
+                <a routerLink="/shop" class="btn-luxury"><i class="fas fa-arrow-right"></i> Discover</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#luxuryCarousel" data-bs-slide="prev">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#luxuryCarousel" data-bs-slide="next">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURED COLLECTIONS ========== -->
+<section id="collections" class="collections-section section-padding">
+  <div class="container">
+    <h2 class="section-title">Featured Collections</h2>
+    <p class="section-subtitle">Curated for every taste and occasion</p>
+    <hr class="gold-divider">
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" *ngFor="let col of collections; let i = index">
+        <div class="collection-card" [style.animation-delay]="i * 0.1 + 's'">
+          <div class="collection-image">
+            <img [src]="col.image" [alt]="col.name" loading="lazy">
+            <div class="collection-overlay">
+              <i [class]="col.icon"></i>
+            </div>
+          </div>
+          <div class="collection-info">
+            <h3>{{ col.name }}</h3>
+            <p>{{ col.desc }}</p>
+            <a routerLink="/shop" class="collection-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRENDING PERFUMES ========== -->
+<section class="trending-section section-padding">
+  <div class="container">
+    <h2 class="section-title">Trending Perfumes</h2>
+    <p class="section-subtitle">The most sought-after fragrances of the season</p>
+    <hr class="gold-divider">
+
+    <div *ngIf="loading" class="loading-spinner-overlay">
+      <div class="luxury-spinner"></div>
+    </div>
+
+    <div class="row g-4" *ngIf="!loading">
+      <div class="col-xl-3 col-lg-4 col-md-6" *ngFor="let product of trendingProducts; let i = index">
+        <app-perfume-card [product]="product"></app-perfume-card>
+      </div>
+    </div>
+
+    <div class="text-center mt-5" *ngIf="!loading">
+      <a routerLink="/shop" class="btn-luxury-outline"><i class="fas fa-th-large"></i> View All Perfumes</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY CHOOSE US ========== -->
+<section class="features-section section-padding">
+  <div class="container">
+    <h2 class="section-title">Why Choose Essenza Luxe</h2>
+    <p class="section-subtitle">The hallmarks of our luxury experience</p>
+    <hr class="gold-divider">
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" *ngFor="let feature of features; let i = index">
+        <div class="feature-card glass-card" [style.animation-delay]="i * 0.1 + 's'">
+          <div class="feature-icon">
+            <i [class]="feature.icon"></i>
+          </div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="testimonials-section section-padding">
+  <div class="container">
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-subtitle">Voices from the world of luxury</p>
+    <hr class="gold-divider">
+
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6" *ngFor="let review of testimonials; let i = index">
+        <div class="testimonial-card glass-card" [style.animation-delay]="i * 0.1 + 's'">
+          <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+          <p class="review-text">{{ review.text }}</p>
+          <div class="review-stars">
+            <i *ngFor="let star of getStars(review.rating)"
+               [class]="star ? 'fas fa-star' : 'far fa-star'"></i>
+          </div>
+          <div class="reviewer">
+            <img [src]="review.avatar" [alt]="review.name" class="reviewer-avatar">
+            <div>
+              <h4>{{ review.name }}</h4>
+              <span>{{ review.role }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BANNER ========== -->
+<section class="cta-section">
+  <div class="container text-center">
+    <h2>Experience Luxury Today</h2>
+    <p>Join thousands of fragrance connoisseurs worldwide</p>
+    <a routerLink="/shop" class="btn-luxury"><i class="fas fa-gem"></i> Start Shopping</a>
+  </div>
+</section>

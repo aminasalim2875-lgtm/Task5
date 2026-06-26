@@ -1,0 +1,51 @@
+<nav class="navbar-luxury" [class.scrolled]="isScrolled">
+  <div class="container">
+    <div class="navbar-inner">
+      <!-- Logo -->
+      <a routerLink="/" class="navbar-brand" (click)="closeMobileMenu()">
+        <i class="fas fa-gem brand-icon"></i>
+        <div class="brand-text">
+          <span class="brand-name">Essenza Luxe</span>
+          <span class="brand-tagline">Luxury Fragrances</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="nav-links">
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+        <li><a routerLink="/shop" routerLinkActive="active">Shop</a></li>
+        <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+        <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        <a routerLink="/wishlist" class="nav-icon-btn" title="Wishlist" (click)="closeMobileMenu()">
+          <i class="fas fa-heart"></i>
+          <span class="badge" *ngIf="wishlistCount > 0">{{ wishlistCount }}</span>
+        </a>
+        <a routerLink="/cart" class="nav-icon-btn" title="Cart" (click)="closeMobileMenu()">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="mobile-toggle" (click)="toggleMobileMenu()" [class.open]="isMobileMenuOpen">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" [class.open]="isMobileMenuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMobileMenu()">Home</a>
+      <a routerLink="/shop" routerLinkActive="active" (click)="closeMobileMenu()">Shop</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()">About</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()">Contact</a>
+      <a routerLink="/wishlist" routerLinkActive="active" (click)="closeMobileMenu()">Wishlist</a>
+      <a routerLink="/cart" routerLinkActive="active" (click)="closeMobileMenu()">Cart</a>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,152 @@
+<div class="contact-page-wrapper">
+  <!-- Hero Banner -->
+  <section class="contact-hero">
+    <div class="contact-hero-overlay"></div>
+    <div class="container text-center hero-content">
+      <span class="hero-badge animate-fade-in-up">✦ Inquire Now ✦</span>
+      <h1 class="hero-title animate-fade-in-up delay-1">Contact Concierge</h1>
+      <p class="hero-subtitle animate-fade-in-up delay-2">We are here to elevate your sensory luxury</p>
+    </div>
+  </section>
+
+  <!-- Main section -->
+  <section class="contact-main section-padding">
+    <div class="container">
+      
+      <!-- Info Cards Row -->
+      <div class="row g-4 mb-5">
+        <div class="col-lg-4 col-md-6" *ngFor="let c of contacts">
+          <div class="contact-info-card glass-card p-4 text-center h-100 animate-fade-in-up">
+            <div class="info-card-icon mb-3">
+              <i [class]="c.icon"></i>
+            </div>
+            <h3 class="info-card-title font-serif">{{ c.title }}</h3>
+            <p class="info-card-line mb-1" [innerHTML]="c.line1"></p>
+            <p class="info-card-line text-secondary small" [innerHTML]="c.line2"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-5 mt-3">
+        <!-- Form Column -->
+        <div class="col-lg-6">
+          <div class="contact-form-wrapper glass-card p-5">
+            <h2 class="form-section-title mb-4 font-serif">Boutique Inquiry</h2>
+            
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+              
+              <!-- Success Alert -->
+              <div class="alert alert-success-luxury mb-4 animate-fade-in" *ngIf="successMessage">
+                <i class="fas fa-check-circle text-success me-2"></i> {{ successMessage }}
+              </div>
+
+              <!-- Name -->
+              <div class="mb-4">
+                <label class="luxury-label">Full Name</label>
+                <input 
+                  type="text" 
+                  formControlName="name" 
+                  class="luxury-input" 
+                  placeholder="e.g. Elizabeth Warren"
+                  [class.is-invalid]="submitted && f['name'].errors"
+                />
+                <div *ngIf="submitted && f['name'].errors" class="form-error">
+                  <span *ngIf="f['name'].errors['required']">Your name is required.</span>
+                  <span *ngIf="f['name'].errors['minlength']">Name must have at least 3 letters.</span>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="mb-4">
+                <label class="luxury-label">Email Address</label>
+                <input 
+                  type="email" 
+                  formControlName="email" 
+                  class="luxury-input" 
+                  placeholder="e.g. elizabeth&#64;royalmail.com"
+                  [class.is-invalid]="submitted && f['email'].errors"
+                />
+                <div *ngIf="submitted && f['email'].errors" class="form-error">
+                  <span *ngIf="f['email'].errors['required']">Email address is required.</span>
+                  <span *ngIf="f['email'].errors['email']">Please enter a valid email.</span>
+                </div>
+              </div>
+
+              <!-- Subject -->
+              <div class="mb-4">
+                <label class="luxury-label">Inquiry Subject</label>
+                <select 
+                  formControlName="subject" 
+                  class="luxury-input"
+                  [class.is-invalid]="submitted && f['subject'].errors"
+                >
+                  <option value="" disabled selected>Select Inquiry Type...</option>
+                  <option value="Boutique Consultation">Boutique VIP Consultation</option>
+                  <option value="Product Sourcing">Custom Fragrance Sourcing</option>
+                  <option value="Order Tracking">Luxury Order Status</option>
+                  <option value="Wholesale Inquiry">Corporate & Wedding Gifting</option>
+                </select>
+                <div *ngIf="submitted && f['subject'].errors" class="form-error">
+                  <span>Please select a subject of inquiry.</span>
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div class="mb-4">
+                <label class="luxury-label">Your Message</label>
+                <textarea 
+                  formControlName="message" 
+                  rows="5" 
+                  class="luxury-input" 
+                  placeholder="Write your luxury inquiry here..."
+                  [class.is-invalid]="submitted && f['message'].errors"
+                ></textarea>
+                <div *ngIf="submitted && f['message'].errors" class="form-error">
+                  <span *ngIf="f['message'].errors['required']">Message description is required.</span>
+                  <span *ngIf="f['message'].errors['minlength']">Message must contain at least 10 characters.</span>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn-luxury w-100 py-3 mt-2">
+                <i class="fas fa-paper-plane"></i> Dispatch Inquiry
+              </button>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- Map Iframe Column -->
+        <div class="col-lg-6">
+          <div class="map-wrapper-card glass-card p-3 h-100 d-flex flex-column">
+            <h2 class="form-section-title px-3 pt-3 mb-3 font-serif">Flagship Location</h2>
+            <div class="map-iframe-container flex-grow-1">
+              <!-- Custom Stylized Luxury Map Placeholder -->
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.2384742511477!2d2.3292419769352934!3d48.87034870020964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e3c3dbfffff%3A0x7d3910c2c19fd750!2sRue%20de%20la%20Paix%2C%20Paris%2C%20France!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <!-- Social Icons bar -->
+            <div class="p-3 text-center">
+              <span class="luxury-label mb-2 d-block">Connect via Social Channels</span>
+              <div class="d-flex justify-content-center gap-3">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</div>

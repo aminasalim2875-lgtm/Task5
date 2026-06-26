@@ -1,0 +1,129 @@
+<div class="shop-page-wrapper">
+  <!-- Shop Banner -->
+  <section class="shop-hero">
+    <div class="shop-hero-overlay"></div>
+    <div class="container text-center hero-content">
+      <span class="hero-badge animate-fade-in-up">✦ Essenza Luxe ✦</span>
+      <h1 class="hero-title animate-fade-in-up delay-1">The Fragrance Lounge</h1>
+      <p class="hero-subtitle animate-fade-in-up delay-2">Curated masterworks of refined scent profiles</p>
+    </div>
+  </section>
+
+  <!-- Shop Main Area -->
+  <section class="shop-main section-padding">
+    <div class="container">
+      
+      <!-- Filter Bar -->
+      <div class="filter-controls-bar glass-card mb-5 p-4 animate-fade-in-up">
+        <div class="row align-items-center g-3">
+          
+          <!-- Search -->
+          <div class="col-lg-5 col-md-6">
+            <div class="search-input-wrapper">
+              <i class="fas fa-search search-icon"></i>
+              <input 
+                type="text" 
+                [(ngModel)]="searchQuery" 
+                (ngModelChange)="onSearch()" 
+                placeholder="Search by brand, note or perfume name..." 
+                class="luxury-input ps-5"
+              />
+              <button class="clear-search-btn" *ngIf="searchQuery" (click)="searchQuery = ''; applyFilters()">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sort selection -->
+          <div class="col-lg-3 col-md-6 ms-auto">
+            <div class="sort-select-wrapper">
+              <label class="luxury-label mb-1">Sort By</label>
+              <select [(ngModel)]="selectedSort" (change)="onSortChange()" class="luxury-input py-2">
+                <option value="featured">Featured / Relevant</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Highest Customer Rated</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Horizontal Category Filters -->
+        <div class="row mt-4">
+          <div class="col-12">
+            <label class="luxury-label mb-2 d-block">Filter Fragrances By Category</label>
+            <div class="categories-tabs-scroll">
+              <button 
+                *ngFor="let cat of categories" 
+                (click)="selectCategory(cat)"
+                [class.active]="selectedCategory === cat"
+                class="category-tab-btn"
+              >
+                {{ cat }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Products Grid & Sidebar Info -->
+      <div class="row g-4">
+        
+        <!-- Main Products Display -->
+        <div class="col-12">
+          
+          <!-- Loading state -->
+          <div *ngIf="loading" class="loading-spinner-overlay text-center py-5">
+            <div class="luxury-spinner mx-auto mb-3"></div>
+            <p class="text-gold">Sourcing precious notes...</p>
+          </div>
+
+          <!-- Loaded State -->
+          <div *ngIf="!loading">
+            
+            <!-- Result count & Reset -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+              <p class="results-count-text mb-0">
+                Showing <strong class="text-gold">{{ filteredProducts.length }}</strong> exquisite perfume{{ filteredProducts.length === 1 ? '' : 's' }}
+              </p>
+              <button 
+                *ngIf="selectedCategory !== 'All' || searchQuery !== '' || selectedSort !== 'featured'" 
+                (click)="resetFilters()" 
+                class="btn-reset-filters"
+              >
+                <i class="fas fa-sync-alt"></i> Clear Active Filters
+              </button>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-shop-state glass-card p-5 text-center my-4 animate-fade-in" *ngIf="filteredProducts.length === 0">
+              <div class="empty-icon-wrapper mb-4">
+                <i class="fas fa-wind-warning text-gold fa-3x"></i>
+              </div>
+              <h3 class="heading-gold">No Fragrances Match Your Search</h3>
+              <p class="text-secondary max-w-500 mx-auto">
+                We could not find any perfume with your current filter selection. Try adjusting your search keywords or choosing a different category.
+              </p>
+              <button (click)="resetFilters()" class="btn-luxury mt-3">
+                <i class="fas fa-undo"></i> Show All Perfumes
+              </button>
+            </div>
+
+            <!-- Perfume Grid -->
+            <div class="row g-4" *ngIf="filteredProducts.length > 0">
+              <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 animate-fade-in-up" *ngFor="let p of filteredProducts; let i = index">
+                <app-perfume-card [product]="p"></app-perfume-card>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</div>

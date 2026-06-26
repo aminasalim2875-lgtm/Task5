@@ -1,0 +1,178 @@
+<div class="product-details-wrapper py-5">
+  <div class="container py-4">
+    
+    <!-- Loader -->
+    <div *ngIf="loading" class="loading-spinner-overlay text-center py-5">
+      <div class="luxury-spinner mx-auto mb-3"></div>
+      <p class="text-gold">Revealing exclusive scent profiles...</p>
+    </div>
+
+    <!-- Main Content -->
+    <div *ngIf="!loading && product" class="animate-fade-in">
+      
+      <!-- Breadcrumb Link -->
+      <a routerLink="/shop" class="btn-back-shop mb-4">
+        <i class="fas fa-arrow-left"></i> Back to Fragrance Lounge
+      </a>
+
+      <!-- Split Layout -->
+      <div class="row g-5">
+        
+        <!-- Left Column: Premium Image Showcase -->
+        <div class="col-lg-6">
+          <div class="perfume-image-showcase glass-card p-3">
+            <div class="badge-wrapper">
+              <span class="badge-luxury" *ngIf="product.discountPercentage > 10">
+                Special Offer -{{ product.discountPercentage | number:'1.0-0' }}%
+              </span>
+              <span class="badge-stock" [class.out]="product.stock === 0">
+                {{ product.stock > 0 ? 'In Stock (Only ' + product.stock + ' Left)' : 'Out of Stock' }}
+              </span>
+            </div>
+            <div class="main-image-container">
+              <img [src]="product.thumbnail" [alt]="product.title" class="product-main-img img-fluid" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Exquisite Details -->
+        <div class="col-lg-6">
+          <div class="perfume-specs-info">
+            
+            <span class="specs-category">{{ product.category }}</span>
+            <h1 class="specs-title">{{ product.title }}</h1>
+            <p class="specs-brand">by <span class="text-gold">{{ product.brand }}</span></p>
+
+            <!-- Stars and Rating -->
+            <div class="specs-rating mb-4">
+              <div class="stars">
+                <i *ngFor="let s of getStars(product.rating)" 
+                   [class]="s ? 'fas fa-star' : 'far fa-star'"
+                   [class.empty]="!s"></i>
+              </div>
+              <span class="rating-value">{{ product.rating | number:'1.1-1' }} / 5.0</span>
+              <span class="reviews-count">(124 VIP Reviews)</span>
+            </div>
+
+            <!-- Price -->
+            <div class="specs-price-box mb-4">
+              <div class="d-flex align-items-baseline gap-3">
+                <span class="price-current">${{ getDiscountedPrice() | number:'1.2-2' }}</span>
+                <span class="price-original" *ngIf="product.discountPercentage > 10">
+                  ${{ product.price | number:'1.2-2' }}
+                </span>
+              </div>
+              <p class="price-tax-info">Includes all local luxury import duties and taxes.</p>
+            </div>
+
+            <!-- Scent Notes Pyramid (Top, Middle, Base) -->
+            <div class="scent-pyramid-wrapper mb-4 p-4 glass-card">
+              <h3 class="pyramid-title"><i class="fas fa-leaf text-gold"></i> Olfactory Notes</h3>
+              <div class="scent-pyramid-steps mt-3">
+                
+                <div class="pyramid-step mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="step-label top">Top Notes:</span>
+                    <span class="step-desc">{{ topNotes.join(', ') }}</span>
+                  </div>
+                </div>
+
+                <div class="pyramid-step mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="step-label middle">Heart Notes:</span>
+                    <span class="step-desc">{{ middleNotes.join(', ') }}</span>
+                  </div>
+                </div>
+
+                <div class="pyramid-step">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="step-label base">Base Notes:</span>
+                    <span class="step-desc">{{ baseNotes.join(', ') }}</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="specs-description mb-4">
+              <h4 class="info-heading">Master Perfumer's Narrative</h4>
+              <p class="description-text">{{ product.description }}</p>
+            </div>
+
+            <!-- Qty Selector & Actions -->
+            <div class="specs-actions-bar d-flex flex-wrap align-items-center gap-3 pt-3">
+              
+              <!-- Qty controls -->
+              <div class="quantity-controller" *ngIf="product.stock > 0">
+                <button (click)="decreaseQty()" class="qty-btn" [disabled]="quantity <= 1">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <span class="qty-number">{{ quantity }}</span>
+                <button (click)="increaseQty()" class="qty-btn" [disabled]="quantity >= product.stock">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+
+              <!-- Add to Cart -->
+              <button 
+                [disabled]="product.stock === 0" 
+                (click)="addToCart()" 
+                class="btn-luxury flex-grow-1 py-3"
+              >
+                <i class="fas fa-shopping-bag"></i> Add To Shopping Bag
+              </button>
+
+              <!-- Wishlist toggle -->
+              <button 
+                (click)="toggleWishlist()" 
+                [class.active]="isInWishlist" 
+                class="btn-wishlist-toggle"
+                title="Add to wishlist"
+              >
+                <i [class]="isInWishlist ? 'fas fa-heart text-danger' : 'far fa-heart'"></i>
+              </button>
+
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="specs-trust-badges mt-4 d-flex justify-content-between gap-2 text-center p-3 glass-card">
+              <div>
+                <i class="fas fa-shield-alt text-gold mb-1"></i>
+                <p class="badge-text mb-0">100% Genuine</p>
+              </div>
+              <div>
+                <i class="fas fa-truck text-gold mb-1"></i>
+                <p class="badge-text mb-0">Priority Ship</p>
+              </div>
+              <div>
+                <i class="fas fa-ribbon text-gold mb-1"></i>
+                <p class="badge-text mb-0">Signature Box</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Similar Perfumes Section -->
+      <section class="similar-perfumes-section mt-5 pt-5 border-top-luxury">
+        <h2 class="section-title text-start mb-2">Olfactory Alternatives</h2>
+        <p class="section-subtitle text-start mb-4">Other luxurious blends from the same olfactory family</p>
+        
+        <div class="row g-4" *ngIf="similarProducts.length > 0">
+          <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12" *ngFor="let sim of similarProducts">
+            <app-perfume-card [product]="sim"></app-perfume-card>
+          </div>
+        </div>
+
+        <div class="text-center mt-4" *ngIf="similarProducts.length === 0">
+          <p class="text-secondary italic">This fragrance stands alone in its unique formulation.</p>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+</div>
